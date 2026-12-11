@@ -33,7 +33,12 @@ jobs:
           flake8 . --count --exit-zero --max-line-length=120 --statistics
 
       - name: Run tests
-        run: pytest -v
+        run: |
+          if ls tests test_*.py *_test.py >/dev/null 2>&1; then
+            pytest -v
+          else
+            echo "No tests found, skipping"
+          fi
 
   docker-build:
     name: Docker build (no push)

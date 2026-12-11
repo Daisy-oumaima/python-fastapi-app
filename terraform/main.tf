@@ -1,10 +1,10 @@
 terraform {
   required_version = ">= 1.9.0"
-  backend "kubernetes" { 
-    secret_suffix = "fastapi-state" 
-    config_path   = "~/.kube/config" 
-    insecure      = true }
 
+  backend "kubernetes" {
+    secret_suffix = "fastapi-state"
+    config_path   = "~/.kube/config"
+  }
 
   required_providers {
     kubernetes = {
